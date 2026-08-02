@@ -43,6 +43,11 @@ func create_stockpile(initial: Dictionary = {}) -> AutomateStockpile:
 	return AutomateStockpile.new(initial)
 
 
+func create_workforce_pool(capacity: int = 0,
+		reservations: Dictionary = {}) -> AutomateWorkforcePool:
+	return AutomateWorkforcePool.new(capacity, reservations)
+
+
 func create_crafting_adapter(recipes: Dictionary, stockpile: AutomateStockpile,
 		dispatcher: AutomateTickDispatcher) -> AutomateCraftingAdapter:
 	var adapter := CraftingAdapter.new()

@@ -89,6 +89,10 @@ rules engine:
   Converters stop at affordable whole conversions. Shortfalls clamp at zero
   and are reported in a `deficits` dictionary — the pressure signal for
   survival-style consumers.
+- **`AutomateWorkforcePool`** atomically reserves host-defined capacity for
+  named jobs. It exposes portable snapshots, but leaves population rules,
+  worker identity, eligibility, job meaning, and persistence policy to the
+  host game.
 
 ```gdscript
 var dispatcher: AutomateTickDispatcher = AutomateGodot.create_tick_dispatcher()

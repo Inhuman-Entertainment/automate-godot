@@ -93,6 +93,18 @@ func _run() -> void:
 	if facade_dispatcher == null:
 		_fail("Facade did not create a tick dispatcher.")
 		return
+	var workforce: AutomateWorkforcePool = facade.create_workforce_pool(5)
+	var first_reservation := workforce.reserve("job-a", 3)
+	var rejected_reservation := workforce.reserve("job-b", 3)
+	if not bool(first_reservation.get("reserved", false)) \
+			or bool(rejected_reservation.get("reserved", true)) \
+			or workforce.available() != 2:
+		_fail("Workforce reservations were not atomic: %s / %s" % [
+			first_reservation, rejected_reservation])
+		return
+	if workforce.release("job-a") != 3 or workforce.available() != 5:
+		_fail("Workforce release did not restore capacity: %s" % workforce.snapshot())
+		return
 	plan = facade.resolve_interval(_rules(), {"garden": 1}, {})
 	if not is_equal_approx(float(plan["stockpile"].get("food", -1.0)), 2.0):
 		_fail("Facade rule resolution did not match the engine: %s" % plan)
