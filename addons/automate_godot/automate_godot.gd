@@ -39,6 +39,17 @@ func create_tick_dispatcher() -> AutomateTickDispatcher:
 	return AutomateTickDispatcher.new()
 
 
+func create_stockpile(initial: Dictionary = {}) -> AutomateStockpile:
+	return AutomateStockpile.new(initial)
+
+
+func create_crafting_adapter(recipes: Dictionary, stockpile: AutomateStockpile,
+		dispatcher: AutomateTickDispatcher) -> AutomateCraftingAdapter:
+	var adapter := CraftingAdapter.new()
+	adapter.configure(recipes, stockpile, dispatcher)
+	return adapter
+
+
 ## Resolve one economy interval. See AutomateRuleEngine.resolve_interval.
 func resolve_interval(rules: Array, counts: Dictionary, stockpile: Dictionary) -> Dictionary:
 	return AutomateRuleEngine.resolve_interval(rules, counts, stockpile)

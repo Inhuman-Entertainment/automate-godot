@@ -28,6 +28,35 @@ The first pass mirrors the `automate-fvtt` approach: keep third-party integratio
 - **Selected base:** [`noufbmdev/Godot-Systems`](https://github.com/noufbmdev/Godot-Systems)
 - **Why:** it is MIT licensed and is the closest open-source Godot foundation spanning inventory, crafting, and date/time concerns, even though the crafting/time pieces are still marked "Not Ready".
 - **Planned role:** use its modular system layout as the architectural baseline while `automate-godot` defines a store-ready crafting adapter around recipe, stockpile, and tick-driven automation stories.
+- **Reuse decision:** retain Godot-Systems as an architectural reference only.
+  Its inventory, crafting, and time modules are not ready for direct reuse;
+  `automate-godot` owns the small runtime contract and keeps replacement behind
+  `AutomateCraftingAdapter`.
+
+The runtime crafting contract consists of:
+
+- `AutomateRecipeDefinition`: editor-authored inventory/material costs,
+  inventory outputs, acquisition category, duration, and workforce metadata;
+- `AutomateRecipeRegistry`: deterministic loading of recipe resources from a
+  host-owned directory;
+- `AutomateStockpile`: non-negative quantities, atomic multi-resource spend,
+  and explicit shortfall reporting;
+- `AutomateCraftingAdapter`: optional recipe seam that consumes inputs when a
+  craft starts and delivers outputs from dispatcher intervals.
+
+Inventory and material identifiers are kept distinct in the portable
+stockpile as `inventory/<id>` and `material/<id>`. An unconfigured adapter is
+deliberately inert: unavailable, no recipes, and no craft execution.
+
+```gdscript
+var dispatcher := AutomateGodot.create_tick_dispatcher()
+var stockpile := AutomateGodot.create_stockpile({"material/wood": 2.0})
+var recipes := AutomateRecipeRegistry.definitions("res://resources/recipes")
+var crafting := AutomateGodot.create_crafting_adapter(recipes, stockpile, dispatcher)
+
+crafting.craft("plank") # consumes material/wood now
+dispatcher.advance(3)   # credits inventory/plank on completion
+```
 
 ### Notes on trade-offs
 
