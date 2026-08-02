@@ -44,6 +44,14 @@ The runtime crafting contract consists of:
 - `AutomateCraftingAdapter`: optional recipe seam that consumes inputs when a
   craft starts and delivers outputs from dispatcher intervals.
 
+Games with their own persisted job, workforce, or calendar system use
+`prepare_craft(recipe_id)` to atomically consume inputs and receive a versioned
+portable job payload. They schedule that payload themselves and call
+`complete_craft(job)` exactly once at completion. `craft(recipe_id)` remains
+the self-scheduled convenience API and is implemented on the same primitives.
+An adapter configured without a dispatcher supports preparation and completion;
+`is_self_scheduled()` reports whether the convenience scheduler is available.
+
 Inventory and material identifiers are kept distinct in the portable
 stockpile as `inventory/<id>` and `material/<id>`. An unconfigured adapter is
 deliberately inert: unavailable, no recipes, and no craft execution.
