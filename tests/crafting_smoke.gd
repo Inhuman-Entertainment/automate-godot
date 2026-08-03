@@ -59,8 +59,9 @@ func _run() -> void:
 		_fail("Host-scheduled craft was not prepared atomically: %s" % external)
 		return
 	var external_job: Dictionary = external["job"]
-	if int(external_job.get("craft_job_version", 0)) != 1 \
-			or int(external_job.get("remaining_intervals", -1)) != 3:
+	if int(external_job.get("craft_job_version", 0)) != 2 \
+			or int(external_job.get("remaining_intervals", -1)) != 3 \
+			or external_job.get("inputs", {}) != {"material/wood": 2.0}:
 		_fail("Prepared craft did not expose a stable portable payload: %s" % external_job)
 		return
 	var delivered := host_adapter.complete_craft(external_job)
