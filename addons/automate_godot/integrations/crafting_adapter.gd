@@ -71,13 +71,15 @@ func prepare_craft(recipe_id: Variant) -> Dictionary:
 	var recipe := _recipe(recipe_id)
 	if not is_available() or recipe == null:
 		return {}
-	var missing := _stockpile.spend_all(recipe.stockpile_inputs())
+	var reserved_inputs := recipe.stockpile_inputs()
+	var missing := _stockpile.spend_all(reserved_inputs)
 	if not missing.is_empty():
 		return {"started": false, "shortfalls": missing}
 	var job := {
-		"craft_job_version": 1,
+		"craft_job_version": 2,
 		"recipe_id": String(recipe.id),
 		"remaining_intervals": maxi(recipe.days_required, 0),
+		"inputs": reserved_inputs,
 		"outputs": recipe.stockpile_outputs(),
 	}
 	return {"started": true, "job": job}

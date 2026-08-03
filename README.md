@@ -51,6 +51,9 @@ portable job payload. They schedule that payload themselves and call
 the self-scheduled convenience API and is implemented on the same primitives.
 An adapter configured without a dispatcher supports preparation and completion;
 `is_self_scheduled()` reports whether the convenience scheduler is available.
+The versioned job records the exact namespaced `inputs` reserved as well as its
+`outputs`, so a host that mirrors an external stockpile can commit the adapter's
+resolved transaction without interpreting the recipe a second time.
 
 Inventory and material identifiers are kept distinct in the portable
 stockpile as `inventory/<id>` and `material/<id>`. An unconfigured adapter is
