@@ -10,7 +10,9 @@ const USER_STORIES: PackedStringArray = [
 	"Automated crafting should run from shared time ticks.",
 	"Calendar-aware crafting should support scheduled completion windows.",
 	"Third-party addon integrations should fail safe when unavailable.",
-	"Stockpiles and recipes should live behind a stable addon API."
+	"Stockpiles and recipes should live behind a stable addon API.",
+	"Building on a hillside should bench it, and report what that costs.",
+	"Harvesting a spring, a seam and a regrowing crop should be one model."
 ]
 
 var calendar_adapter: AutomateCalendarAdapter
